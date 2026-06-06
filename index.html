@@ -14,58 +14,71 @@
             padding: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start; /* Чтобы карточки на мобильных могли скроллиться от самого верха */
             min-height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden; /* Прячем только горизонтальный скролл */
         }
 
         /* Общий контейнер для карточек */
         .card-container {
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             max-width: 550px;
             width: 90%;
             position: absolute;
-            padding: 30px 25px;
+            top: 20px; /* Отступ сверху для мобильных экранов */
+            margin-bottom: 40px; /* Отступ снизу, чтобы кнопка не прилипала к краю */
+            padding: 25px 20px;
             border-radius: 24px;
             box-shadow: 0 12px 35px rgba(244, 143, 177, 0.25);
             text-align: center;
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.6);
+            
+            /* Эффект скрытия */
             opacity: 0;
+            visibility: hidden;
             transform: translateY(100vh);
-            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.9s ease-in-out;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease-in-out, visibility 0.8s;
             z-index: 1;
-            pointer-events: none;
             box-sizing: border-box;
         }
 
         /* Класс для отображения текущей карточки */
         .card-container.active {
             opacity: 1;
+            visibility: visible;
             transform: translateY(0);
+            position: relative; /* Позволяет карточке растягивать экран и скроллиться на телефонах */
             z-index: 3;
-            pointer-events: auto;
         }
 
         /* Класс для карточки, которая улетает вверх */
         .card-container.leaving {
             opacity: 0;
+            visibility: hidden;
             transform: translateY(-100vh);
+            position: absolute; /* Чтобы улетающая карточка не мешала новой встать на её место */
             z-index: 2;
-            pointer-events: none;
         }
 
-        /* Обёртка для КРУПНЫХ прямоугольных фото */
+        /* Обёртка для КРУПНЫХ фото */
         .photo-wrapper {
             position: relative;
             width: 100%;
-            height: 320px;
+            height: 280px; /* Чуть уменьшили высоту для мобилок, чтобы текст точно влезал */
             margin: 0 auto 20px;
             border-radius: 16px;
             border: 4px solid #fff;
             box-shadow: 0 6px 15px rgba(244, 143, 177, 0.2);
             overflow: hidden;
             background-color: #fdf6f8;
+        }
+
+        /* Адаптация высоты фото под большие экраны */
+        @media (min-height: 700px) {
+            .photo-wrapper {
+                height: 340px;
+            }
         }
 
         /* Стили для самих фотографий */
@@ -86,12 +99,12 @@
 
         /* Уютные блоки для текста поздравлений */
         .wishes {
-            font-size: 1.05rem;
-            line-height: 1.7;
+            font-size: 1.02rem;
+            line-height: 1.6;
             color: #4a3b4e;
             margin-bottom: 25px;
             background: rgba(255, 255, 255, 0.5);
-            padding: 20px;
+            padding: 15px 18px;
             border-radius: 16px;
             border-left: 4px solid #f48fb1;
             text-align: left;
@@ -111,6 +124,7 @@
             box-shadow: 0 5px 15px rgba(244, 143, 177, 0.4);
             transition: transform 0.2s, box-shadow 0.2s;
             outline: none;
+            margin-bottom: 10px;
         }
 
         .btn:hover {
@@ -126,10 +140,10 @@
             color: #d81b60;
         }
 
-        /* Стиль для отсылочки в самом низу */
+        /* Отсылочка снизу плашки */
         .post-scriptum {
-            margin-top: 20px;
-            font-size: 0.9rem;
+            margin-top: 15px;
+            font-size: 0.85rem;
             font-style: italic;
             color: #8a7387;
             letter-spacing: 0.3px;
@@ -138,7 +152,6 @@
 </head>
 <body>
 
-    <!-- КАРТОЧКА 1 -->
     <div id="card1" class="card-container active">
         <div class="photo-wrapper" id="wrapper1"></div>
         <div class="wishes">
@@ -148,7 +161,6 @@
         <button class="btn" onclick="nextCard(1)">Листать дальше ❤️</button>
     </div>
 
-    <!-- КАРТОЧКА 2 -->
     <div id="card2" class="card-container">
         <div class="photo-wrapper" id="wrapper2"></div>
         <div class="wishes">
@@ -158,7 +170,6 @@
         <button class="btn" onclick="nextCard(2)">Что дальше? ✨</button>
     </div>
 
-    <!-- КАРТОЧКА 3 -->
     <div id="card3" class="card-container">
         <div class="photo-wrapper" id="wrapper3"></div>
         <div class="wishes">
@@ -168,7 +179,6 @@
         <button class="btn" onclick="nextCard(3)">Нажми меня 🥰</button>
     </div>
 
-    <!-- КАРТОЧКА 4 -->
     <div id="card4" class="card-container">
         <div class="photo-wrapper" id="wrapper4"></div>
         <div class="wishes">
@@ -178,7 +188,6 @@
         <button class="btn" onclick="nextCard(4)">И самое главное... 🥂</button>
     </div>
 
-    <!-- КАРТОЧКА 5 -->
     <div id="card5" class="card-container">
         <div class="photo-wrapper" id="wrapper5"></div>
         <div class="wishes">
@@ -187,7 +196,6 @@
         <button class="btn" onclick="nextCard(5)">Тут кое-что есть... 🤭</button>
     </div>
 
-    <!-- КАРТОЧКА 6 (Финальная интерактивная галерея воспоминаний) -->
     <div id="card6" class="card-container">
         <div class="photo-wrapper" id="galleryWrapper"></div>
         
@@ -202,26 +210,21 @@
         
         <button class="btn" onclick="clickNextPhoto()">Смотреть следующий момент ✨</button>
 
-        <!-- Та самая милая отсылочка снизу плашки -->
         <div class="post-scriptum">
             P.S. Привет от Данечки, с др Анька💖
         </div>
     </div>
 
     <script>
-        // Создаем единый массив из всех 64 фото
+        // Генерируем массив из 64 фото
         const allImages = [];
         for (let i = 1; i <= 64; i++) {
             allImages.push(i + '.jpg');
         }
 
-        // Перемешиваем массив случайным образом один раз при загрузке
         allImages.sort(() => Math.random() - 0.5);
-
-        // Хранилище для интервалов анимаций
         const activeIntervals = {};
 
-        // Функция получения СТРОГО уникального фото
         function getStrictUniquePhoto() {
             if (allImages.length === 0) {
                 for (let i = 1; i <= 64; i++) { allImages.push(i + '.jpg'); }
@@ -230,7 +233,6 @@
             return allImages.shift();
         }
 
-        // Запуск слайдера на плашке (только при ее активации)
         function startSlider(wrapperId) {
             if (activeIntervals[wrapperId]) return;
 
@@ -261,7 +263,6 @@
             }, 2500);
         }
 
-        // --- ФИНАЛЬНАЯ КЛИКАБЕЛЬНАЯ ГАЛЕРЕЯ (6-я ПЛАШКА) ---
         let galImg1, galImg2;
         let isGalFirstActive = true;
 
@@ -292,12 +293,10 @@
             isGalFirstActive = !isGalFirstActive;
         }
 
-        // При загрузке страницы включаем слайдер ТОЛЬКО для первой карточки
         window.onload = function() {
             startSlider('wrapper1');
         };
 
-        // Логика переключения плашек
         function nextCard(currentCardId) {
             const currentCard = document.getElementById('card' + currentCardId);
             const nextCardId = currentCardId + 1;
@@ -309,6 +308,9 @@
                 currentCard.classList.remove('active');
                 currentCard.classList.add('leaving');
                 nextCard.classList.add('active');
+
+                // Плавный скролл страницы вверх при переключении, чтобы Аня сразу видела начало новой плашки
+                window.scrollTo({ top: 0, behavior: 'smooth' });
 
                 if (nextCardId <= 5) {
                     startSlider('wrapper' + nextCardId);
