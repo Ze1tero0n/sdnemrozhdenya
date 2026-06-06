@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Аня! 💖</title>
+    <style>
+        /* Базовые пастельные стили и нежный градиент */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff1f6 0%, #ffe3ec 100%);
+            color: #5d4a5b;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Общий контейнер для карточек */
+        .card-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            max-width: 550px;
+            width: 90%;
+            position: absolute;
+            padding: 30px 25px;
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(244, 143, 177, 0.25);
+            text-align: center;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            transform: translateY(100vh);
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.9s ease-in-out;
+            z-index: 1;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+
+        /* Класс для отображения текущей карточки */
+        .card-container.active {
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 3;
+            pointer-events: auto;
+        }
+
+        /* Класс для карточки, которая улетает вверх */
+        .card-container.leaving {
+            opacity: 0;
+            transform: translateY(-100vh);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Обёртка для КРУПНЫХ прямоугольных фото */
+        .photo-wrapper {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            border: 4px solid #fff;
+            box-shadow: 0 6px 15px rgba(244, 143, 177, 0.2);
+            overflow: hidden;
+            background-color: #fdf6f8;
+        }
+
+        /* Стили для самих фотографий */
+        .birthday-photo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .birthday-photo.visible {
+            opacity: 1;
+        }
+
+        /* Уютные блоки для текста поздравлений */
+        .wishes {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #4a3b4e;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid #f48fb1;
+            text-align: left;
+        }
+
+        /* Праздничная пастельная кнопка */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #f48fb1 0%, #ffb74d 100%);
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(244, 143, 177, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(244, 143, 177, 0.5);
+        }
+
+        .secret-note {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #d81b60;
+        }
+
+        /* Стиль для отсылочки в самом низу */
+        .post-scriptum {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #8a7387;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- КАРТОЧКА 1 -->
+    <div id="card1" class="card-container active">
+        <div class="photo-wrapper" id="wrapper1"></div>
+        <div class="wishes">
+            <p>✨ <strong>Моя далекая, но самая близкая!</strong></p>
+            <p>Аня, знаешь, расстояние вообще ничего не значит, пока у меня есть ты — человек, который понимает меня по одному слову в телеграме, по одному взгляду в жизни, по одному вздоху в конкретной ситуации.</p>
+        </div>
+        <button class="btn" onclick="nextCard(1)">Листать дальше ❤️</button>
+    </div>
+
+    <!-- КАРТОЧКА 2 -->
+    <div id="card2" class="card-container">
+        <div class="photo-wrapper" id="wrapper2"></div>
+        <div class="wishes">
+            <p>🫶 Ты — мой самый лучший, родной человек. Спасибо тебе за то, что ты есть, за твою сумасшедшую энергетику и за то, что с тобой можно быть максимально странной и настоящей.</p>
+            <p>Хочу поздравить тебя с твоим днём рождения!! 🎂🎉</p>
+        </div>
+        <button class="btn" onclick="nextCard(2)">Что дальше? ✨</button>
+    </div>
+
+    <!-- КАРТОЧКА 3 -->
+    <div id="card3" class="card-container">
+        <div class="photo-wrapper" id="wrapper3"></div>
+        <div class="wishes">
+            <p>🚂 За все года расстояния между нами я поняла одно. Да, между нами километры, поезда и часовые пояса. Но давай честно, разве это расстояние для двух полушарий одного мозга?</p>
+            <p>Я всё равно слышу твой закадровый смех, когда отправляю тебе мемы, и чувствую, когда тебе грустно.</p>
+        </div>
+        <button class="btn" onclick="nextCard(3)">Нажми меня 🥰</button>
+    </div>
+
+    <!-- КАРТОЧКА 4 -->
+    <div id="card4" class="card-container">
+        <div class="photo-wrapper" id="wrapper4"></div>
+        <div class="wishes">
+            <p>🐱 Хочу пожелать тебе, чтобы начальник платил тебе столько, сколько ты тратишь в своих самых смелых мечтах, а уставала ты не больше, чем котик на солнышке.</p>
+            <p>И чтобы рядом были только те, кто готов ради тебя и в огонь, и в воду, и в круглосуточный магазин за колой и чипсами! 🥤🍟</p>
+        </div>
+        <button class="btn" onclick="nextCard(4)">И самое главное... 🥂</button>
+    </div>
+
+    <!-- КАРТОЧКА 5 -->
+    <div id="card5" class="card-container">
+        <div class="photo-wrapper" id="wrapper5"></div>
+        <div class="wishes">
+            <p>👑 Сияй, кайфуй от жизни и помни, что где-то там, за горизонтом, Ксюша всегда с тобой рядом 🥂✨</p>
+        </div>
+        <button class="btn" onclick="nextCard(5)">Тут кое-что есть... 🤭</button>
+    </div>
+
+    <!-- КАРТОЧКА 6 (Финальная интерактивная галерея воспоминаний) -->
+    <div id="card6" class="card-container">
+        <div class="photo-wrapper" id="galleryWrapper"></div>
+        
+        <div class="secret-note">
+            (Kocham cię, kurwa) 🤭💋
+        </div>
+
+        <div class="wishes" style="text-align: center;">
+            <p style="margin: 0; font-weight: bold; font-size: 1.2rem; color: #d81b60;">📸 Лучшие моменты вместе</p>
+            <p style="margin-top: 5px; margin-bottom: 0; font-size: 0.95rem; color: #7d6b7d;">Нажимай на кнопку ниже, чтобы перелистывать наши воспоминания!</p>
+        </div>
+        
+        <button class="btn" onclick="clickNextPhoto()">Смотреть следующий момент ✨</button>
+
+        <!-- Та самая милая отсылочка снизу плашки -->
+        <div class="post-scriptum">
+            P.S. Привет от Данечки, с др Анька💖
+        </div>
+    </div>
+
+    <script>
+        // Создаем единый массив из всех 64 фото
+        const allImages = [];
+        for (let i = 1; i <= 64; i++) {
+            allImages.push(i + '.jpg');
+        }
+
+        // Перемешиваем массив случайным образом один раз при загрузке
+        allImages.sort(() => Math.random() - 0.5);
+
+        // Хранилище для интервалов анимаций
+        const activeIntervals = {};
+
+        // Функция получения СТРОГО уникального фото
+        function getStrictUniquePhoto() {
+            if (allImages.length === 0) {
+                for (let i = 1; i <= 64; i++) { allImages.push(i + '.jpg'); }
+                allImages.sort(() => Math.random() - 0.5);
+            }
+            return allImages.shift();
+        }
+
+        // Запуск слайдера на плашке (только при ее активации)
+        function startSlider(wrapperId) {
+            if (activeIntervals[wrapperId]) return;
+
+            const wrapper = document.getElementById(wrapperId);
+            const img1 = document.createElement('img');
+            const img2 = document.createElement('img');
+            img1.classList.add('birthday-photo', 'visible');
+            img2.classList.add('birthday-photo');
+            
+            img1.src = getStrictUniquePhoto();
+            img2.src = getStrictUniquePhoto();
+            
+            wrapper.appendChild(img1);
+            wrapper.appendChild(img2);
+
+            let isFirstActive = true;
+            activeIntervals[wrapperId] = setInterval(() => {
+                if (isFirstActive) {
+                    img2.src = getStrictUniquePhoto();
+                    img1.classList.remove('visible');
+                    img2.classList.add('visible');
+                } else {
+                    img1.src = getStrictUniquePhoto();
+                    img2.classList.remove('visible');
+                    img1.classList.add('visible');
+                }
+                isFirstActive = !isFirstActive;
+            }, 2500);
+        }
+
+        // --- ФИНАЛЬНАЯ КЛИКАБЕЛЬНАЯ ГАЛЕРЕЯ (6-я ПЛАШКА) ---
+        let galImg1, galImg2;
+        let isGalFirstActive = true;
+
+        function startClickGallery() {
+            const wrapper = document.getElementById('galleryWrapper');
+            galImg1 = document.createElement('img');
+            galImg2 = document.createElement('img');
+            galImg1.classList.add('birthday-photo', 'visible');
+            galImg2.classList.add('birthday-photo');
+            
+            galImg1.src = getStrictUniquePhoto();
+            galImg2.src = getStrictUniquePhoto();
+            
+            wrapper.appendChild(galImg1);
+            wrapper.appendChild(galImg2);
+        }
+
+        function clickNextPhoto() {
+            if (isGalFirstActive) {
+                galImg2.src = getStrictUniquePhoto();
+                galImg1.classList.remove('visible');
+                galImg2.classList.add('visible');
+            } else {
+                galImg1.src = getStrictUniquePhoto();
+                galImg2.classList.remove('visible');
+                galImg1.classList.add('visible');
+            }
+            isGalFirstActive = !isGalFirstActive;
+        }
+
+        // При загрузке страницы включаем слайдер ТОЛЬКО для первой карточки
+        window.onload = function() {
+            startSlider('wrapper1');
+        };
+
+        // Логика переключения плашек
+        function nextCard(currentCardId) {
+            const currentCard = document.getElementById('card' + currentCardId);
+            const nextCardId = currentCardId + 1;
+            const nextCard = document.getElementById('card' + nextCardId);
+
+            if (currentCard && nextCard) {
+                clearInterval(activeIntervals['wrapper' + currentCardId]);
+
+                currentCard.classList.remove('active');
+                currentCard.classList.add('leaving');
+                nextCard.classList.add('active');
+
+                if (nextCardId <= 5) {
+                    startSlider('wrapper' + nextCardId);
+                } else if (nextCardId === 6) {
+                    startClickGallery();
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
